@@ -1,0 +1,95 @@
+/* Default theme */
+:root,
+[data-brand="streetlab"] {
+  --brand-primary: #ea580c;
+  --brand-primary-hover: #c2410c;
+  --brand-secondary: #f1f5f9;
+
+  --brand-background: #ffffff;
+  --brand-surface: #f8fafc;
+
+  --brand-text: #0f172a;
+  --brand-text-muted: #64748b;
+
+  --brand-border: #e2e8f0;
+
+  --brand-font-family: Arial, Helvetica, sans-serif;
+
+  --brand-radius: 0.5rem;
+  --brand-radius-lg: 0.75rem;
+}
+
+/* Brand: Burger restaurant */
+[data-brand="burger-house"] {
+  --brand-primary: #b91c1c;
+  --brand-primary-hover: #991b1b;
+  --brand-secondary: #fef2f2;
+
+  --brand-background: #ffffff;
+  --brand-surface: #fff7ed;
+
+  --brand-text: #292524;
+  --brand-text-muted: #78716c;
+
+  --brand-border: #e7d5d0;
+
+  --brand-font-family: Georgia, "Times New Roman", serif;
+
+  --brand-radius: 0.375rem;
+  --brand-radius-lg: 0.625rem;
+}
+
+/* Brand: Healthy food restaurant */
+[data-brand="green-bowl"] {
+  --brand-primary: #15803d;
+  --brand-primary-hover: #166534;
+  --brand-secondary: #dcfce7;
+
+  --brand-background: #ffffff;
+  --brand-surface: #f0fdf4;
+
+  --brand-text: #14532d;
+  --brand-text-muted: #64748b;
+
+  --brand-border: #bbf7d0;
+
+  --brand-font-family: "Trebuchet MS", Arial, sans-serif;
+
+  --brand-radius: 0.75rem;
+  --brand-radius-lg: 1rem;
+}
+
+:root {
+  /* Spacing scale */
+  --brand-space-1: 0.25rem;
+  --brand-space-2: 0.5rem;
+  --brand-space-3: 0.75rem;
+  --brand-space-4: 1rem;
+  --brand-space-5: 1.5rem;
+  --brand-space-6: 2rem;
+  --brand-space-7: 3rem;
+  --brand-space-8: 4rem;
+
+  /* Typography scale */
+  --brand-text-xs: 0.75rem;
+  --brand-text-sm: 0.875rem;
+  --brand-text-base: 1rem;
+  --brand-text-lg: 1.125rem;
+  --brand-text-xl: 1.25rem;
+  --brand-text-2xl: 1.5rem;
+  --brand-text-3xl: 1.875rem;
+  --brand-text-4xl: 2.25rem;
+
+  /* Font weights */
+  --brand-font-normal: 400;
+  --brand-font-medium: 500;
+  --brand-font-semibold: 600;
+  --brand-font-bold: 700;
+
+  /* Responsive breakpoints */
+  --brand-screen-sm: 640px;
+  --brand-screen-md: 768px;
+  --brand-screen-lg: 1024px;
+  --brand-screen-xl: 1280px;
+  --brand-screen-2xl: 1536px;
+}
