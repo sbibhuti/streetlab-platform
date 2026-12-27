@@ -1,4 +1,3 @@
-
 import type { ImgHTMLAttributes } from 'react';
 
 export type AvatarSize = 'sm' | 'md' | 'lg' | 'xl';
@@ -57,39 +56,58 @@ export function Avatar({
 }: AvatarProps) {
     const initials = getInitials(name, fallback);
 
+    const shapeStyle = shape === 'circle'
+        ? 'rounded-full'
+        : 'rounded-(--brand-radius)';
+
     return (
         <span
             className={`
-                relative inline-flex shrink-0 items-center justify-center
-                overflow-hidden bg-(--brand-surface)
-                text-(--brand-text) font-semibold
+                relative inline-flex shrink-0
+                overflow-visible
                 ${sizeStyles[size]}
-                ${shape === 'circle' ? 'rounded-full' : 'rounded-(--brand-radius)'}
+                ${shapeStyle}
                 ${className}
             `}
             role="img"
             aria-label={alt}
         >
-            {src ? (
-                <img
-                    src={src}
-                    alt=""
-                    className="size-full object-cover"
-                    onError={(event) => {
-                        event.currentTarget.style.display = 'none';
-                    }}
-                    {...props}
-                />
-            ) : (
-                <span aria-hidden="true">{initials}</span>
-            )}
+            {/* Avatar body */}
+            <span
+                className={`
+                    absolute inset-0
+                    inline-flex items-center justify-center
+                    overflow-hidden
+                    bg-(--brand-primary)
+                    text-white font-semibold
+                    ${shapeStyle}
+                `}
+            >
+                {src ? (
+                    <img
+                        src={src}
+                        alt=""
+                        className="size-full object-cover"
+                        onError={(event) => {
+                            event.currentTarget.style.display = 'none';
+                        }}
+                        {...props}
+                    />
+                ) : (
+                    <span aria-hidden="true">{initials}</span>
+                )}
+            </span>
 
+            {/* Status indicator */}
             {status && (
                 <span
                     aria-hidden="true"
                     className={`
-                        absolute bottom-0 right-0 block
-                        size-3 rounded-full border-2 border-(--brand-surface)
+                        absolute bottom-0 right-0
+                        z-10 size-3
+                        translate-x-1/4 translate-y-1/4
+                        rounded-full
+                        border-2 border-(--brand-surface)
                         ${statusStyles[status]}
                     `}
                 />

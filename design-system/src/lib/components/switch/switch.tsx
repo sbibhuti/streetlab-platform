@@ -50,55 +50,62 @@ export function Switch({
                     required={required}
                     aria-describedby={describedBy}
                     aria-invalid={error ? true : undefined}
-                    className={`
-                        peer sr-only
-                        ${className}
-                    `}
+                    className={`peer sr-only ${className}`}
                 />
 
                 <label
                     htmlFor={switchId}
                     className={`
-                        flex items-center gap-3
+                        relative inline-flex h-6 w-11 shrink-0
+                        items-center rounded-full
+                        bg-(--brand-border)
+                        transition-colors duration-200
+
+                        peer-checked:bg-(--brand-primary)
+
+                        peer-focus-visible:outline-2
+                        peer-focus-visible:outline-offset-2
+                        peer-focus-visible:outline-(--brand-primary)
+
+                        after:absolute
+                        after:left-0.5
+                        after:size-5
+                        after:rounded-full
+                        after:bg-white
+                        after:shadow-sm
+                        after:transition-transform
+                        after:duration-200
+
+                        peer-checked:after:translate-x-5
+
                         ${disabled
                             ? 'cursor-not-allowed opacity-50'
                             : 'cursor-pointer'}
                     `}
-                >
-                    <span
-                        aria-hidden="true"
-                        className="
-                            relative inline-flex h-6 w-11 shrink-0
-                            items-center rounded-full
-                            bg-(--brand-border)
-                            transition-colors duration-200
-                            peer-checked:bg-(--brand-primary)
-                            peer-focus-visible:outline-2
-                            peer-focus-visible:outline-offset-2
-                            peer-focus-visible:outline-(--brand-primary)
-                            after:absolute after:left-0.5
-                            after:size-5 after:rounded-full
-                            after:bg-white after:shadow-sm
-                            after:transition-transform after:duration-200
-                            peer-checked:after:translate-x-5
-                        "
-                    />
+                />
 
-                    {label && (
-                        <span className="text-sm text-(--brand-text)">
-                            {label}
+                {label && (
+                    <label
+                        htmlFor={switchId}
+                        className={`
+                            text-sm text-(--brand-text)
+                            ${disabled
+                                ? 'cursor-not-allowed opacity-50'
+                                : 'cursor-pointer'}
+                        `}
+                    >
+                        {label}
 
-                            {required && (
-                                <span
-                                    aria-hidden="true"
-                                    className="ml-1 text-(--brand-primary)"
-                                >
-                                    *
-                                </span>
-                            )}
-                        </span>
-                    )}
-                </label>
+                        {required && (
+                            <span
+                                aria-hidden="true"
+                                className="ml-1 text-(--brand-primary)"
+                            >
+                                *
+                            </span>
+                        )}
+                    </label>
+                )}
             </div>
 
             {error ? (

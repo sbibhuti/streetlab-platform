@@ -146,4 +146,24 @@ describe('Switch', () => {
         );
         expect(screen.queryByText('Review the terms first.')).not.toBeInTheDocument();
     });
+
+    it('toggles when the visible label is clicked', async () => {
+        const user = userEvent.setup();
+
+        render(<Switch label="Enable notifications" />);
+
+        const toggle = screen.getByRole('switch', {
+            name: 'Enable notifications',
+        });
+
+        const label = screen.getByText('Enable notifications');
+
+        expect(toggle).not.toBeChecked();
+
+        await user.click(label);
+        expect(toggle).toBeChecked();
+
+        await user.click(label);
+        expect(toggle).not.toBeChecked();
+    });
 });
