@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 
-import { BrandProvider, menuProducts, ProductCard, StorefrontHeader } from '@streetlab-platform/design-system';
+import { BrandProvider, CartProductCard, menuProducts, StorefrontHeader } from '@streetlab-platform/design-system';
 
 import { menuCategories } from '../../../data/menu-categories';
 
@@ -81,7 +81,7 @@ export default async function MenuCategoryPage({
                                 "
                             >
                                 {products.map((product) => (
-                                    <ProductCard
+                                    <CartProductCard
                                         key={product.id}
                                         product={product}
                                     />

@@ -3,9 +3,13 @@
 import Link from 'next/link';
 import { useState } from 'react';
 
-import { BrandName, brands } from '../../theme/brands';
+import { BrandName } from '../../theme/brands';
 import { BrandProvider } from '../../theme/brand-provider';
 import Button from '../../components/button/button';
+import { useAppSelector } from '../../../store/hooks';
+import { selectCartCount } from '../../../reducer/cart/cart-selectors';
+import Cart from '../../../icon/cart';
+import LogoName from '../../../icon/logo-name';
 
 interface StorefrontHeaderProps {
     brand: BrandName;
@@ -22,6 +26,8 @@ const navigation = [
 export function StorefrontHeader({
     brand,
 }: StorefrontHeaderProps) {
+    const cartCount = useAppSelector(selectCartCount);
+
     const [menuOpen, setMenuOpen] = useState(false);
 
     return (
@@ -52,7 +58,7 @@ export function StorefrontHeader({
                             text-(--brand-primary)
                         "
                     >
-                        {brands[brand].name}
+                        <LogoName color='#f1f5f9' bgColor='#ea580c' />
                     </Link>
 
                     {/* Desktop navigation */}
@@ -88,21 +94,27 @@ export function StorefrontHeader({
                                 hover:bg-(--brand-surface)
                             "
                         >
-                            <svg
-                                width="24"
-                                height="24"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                aria-hidden="true"
-                            >
-                                <path d="M2 3h3l3 13h11l3-9H6" />
-                                <circle cx="9" cy="20" r="1" />
-                                <circle cx="18" cy="20" r="1" />
-                            </svg>
+                            <span className="relative inline-flex">
+                                {/* Keep your existing cart SVG icon here */}
+                                <Cart />
+                                {cartCount > 0 && (
+                                    <span
+                                        className="
+                                            absolute -right-2 -top-2
+                                            flex h-5 min-w-5
+                                            items-center justify-center
+                                            rounded-full
+                                            bg-(--brand-primary)
+                                            px-1
+                                            text-xs font-bold
+                                            text-white
+                                        "
+                                        aria-hidden="true"
+                                    >
+                                        {cartCount > 99 ? '99+' : cartCount}
+                                    </span>
+                                )}
+                            </span>
                         </Link>
 
                         <Link

@@ -1,19 +1,26 @@
 'use client';
 
-import { useState } from 'react';
 import Image from 'next/image';
 
 import Button from '../../../components/button/button';
 
 import type { MenuProduct } from '../../../../data/menu-products';
 
-interface ProductCardProps {
+export interface ProductCardProps {
     product: MenuProduct;
+    quantity: number;
+    onAdd: () => void;
+    onIncrement: () => void;
+    onDecrement: () => void;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
-    const [quantity, setQuantity] = useState(0);
-
+export function ProductCard({
+    product,
+    quantity,
+    onAdd,
+    onIncrement,
+    onDecrement,
+}: ProductCardProps) {
     return (
         <article
             className="
@@ -61,7 +68,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 {quantity === 0 ? (
                     <Button
                         type="button"
-                        onClick={() => setQuantity(1)}
+                        onClick={onAdd}
                     >
                         Add to Cart
                     </Button>
@@ -71,21 +78,22 @@ export function ProductCard({ product }: ProductCardProps) {
                             type="button"
                             variant="outline"
                             aria-label={`Remove one ${product.name}`}
-                            onClick={() =>
-                                setQuantity((current) => Math.max(0, current - 1))
-                            }
+                            onClick={onDecrement}
                         >
                             −
                         </Button>
 
-                        <span aria-live="polite" className="font-semibold">
+                        <span
+                            aria-live="polite"
+                            className="font-semibold"
+                        >
                             {quantity}
                         </span>
 
                         <Button
                             type="button"
                             aria-label={`Add one ${product.name}`}
-                            onClick={() => setQuantity((current) => current + 1)}
+                            onClick={onIncrement}
                         >
                             +
                         </Button>
