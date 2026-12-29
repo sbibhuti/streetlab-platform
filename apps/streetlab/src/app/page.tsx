@@ -1,34 +1,17 @@
-import { BrandProvider, FacebookIcon, FeaturedProducts, FeedbackSection, HomeHero, InstagramIcon, KnowMoreSection, MenuCategories, PromoBanner, SignupSection, StorefrontFooter, StorefrontHeader, XIcon, YouTubeIcon } from '@streetlab-platform/design-system';
-import { menuCategories } from '../data/menu-categories';
+import {
+  BrandProvider,
+  FeaturedProducts,
+  FeedbackSection,
+  HomeHero,
+  KnowMoreSection,
+  PromoBanner,
+  SignupSection,
 
-const socialLinks = [
-  {
-    label: 'youtube',
-    href: '/youtube',
-    icon: <YouTubeIcon />
-  },
-  {
-    label: 'facebook',
-    href: '/facebook',
-    icon: <FacebookIcon />
-  },
-  {
-    label: 'X',
-    href: '/X',
-    icon: <XIcon />
-  },
-  {
-    label: 'instagram',
-    href: '/instagram',
-    icon: <InstagramIcon />
-  }
-]
+} from '@streetlab-platform/design-system';
 
 export default function HomePage() {
   return (
     <>
-      <StorefrontHeader brand="streetlab" />
-
       <BrandProvider brand="streetlab">
         <main>
           <HomeHero
@@ -39,8 +22,6 @@ export default function HomePage() {
           />
 
           <SignupSection />
-
-          <MenuCategories categories={menuCategories} />
 
           <FeaturedProducts />
 
@@ -62,15 +43,6 @@ export default function HomePage() {
           />
         </main>
       </BrandProvider>
-
-      <StorefrontFooter
-        brandName="StreetLab"
-        orderTitle="Ready for something delicious?"
-        orderDescription="Explore our menu and discover your next favorite meal."
-        orderButtonLabel="Explore Our Menu"
-        orderButtonHref="/menu"
-        socialLinks={socialLinks}
-      />
     </>
   );
 }

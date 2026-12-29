@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 
-import { BrandProvider, CartProductCard, menuProducts, StorefrontHeader } from '@streetlab-platform/design-system';
+import { BrandProvider, CartProductCard, menuProducts } from '@streetlab-platform/design-system';
 
 import { menuCategories } from '../../../data/menu-categories';
 
@@ -48,53 +48,49 @@ export default async function MenuCategoryPage({
     );
 
     return (
-        <>
-            <StorefrontHeader brand="streetlab" />
-
-            <BrandProvider brand="streetlab">
-                <main className="min-h-screen bg-(--brand-surface)">
-                    <section className="mx-auto max-w-7xl px-4 py-12 md:px-8">
-                        <h1
-                            className="
+        <BrandProvider brand="streetlab">
+            <main className="min-h-screen bg-(--brand-surface)">
+                <section className="mx-auto max-w-7xl px-4 py-12 md:px-8">
+                    <h1
+                        className="
                                 text-4xl font-extrabold
                                 text-(--brand-text)
                                 md:text-5xl
                             "
-                        >
-                            {category.name}
-                        </h1>
+                    >
+                        {category.name}
+                    </h1>
 
-                        <p
-                            className="
+                    <p
+                        className="
                                 mt-3 text-lg
                                 text-(--brand-text-muted)
                             "
-                        >
-                            {category.description}
-                        </p>
+                    >
+                        {category.description}
+                    </p>
 
-                        {products.length > 0 ? (
-                            <div
-                                className="
+                    {products.length > 0 ? (
+                        <div
+                            className="
                                     mt-8 grid grid-cols-1 gap-6
                                     sm:grid-cols-2 lg:grid-cols-3
                                 "
-                            >
-                                {products.map((product) => (
-                                    <CartProductCard
-                                        key={product.id}
-                                        product={product}
-                                    />
-                                ))}
-                            </div>
-                        ) : (
-                            <p className="mt-8">
-                                No products available in this category yet.
-                            </p>
-                        )}
-                    </section>
-                </main>
-            </BrandProvider>
-        </>
+                        >
+                            {products.map((product) => (
+                                <CartProductCard
+                                    key={product.id}
+                                    product={product}
+                                />
+                            ))}
+                        </div>
+                    ) : (
+                        <p className="mt-8">
+                            No products available in this category yet.
+                        </p>
+                    )}
+                </section>
+            </main>
+        </BrandProvider>
     );
 }

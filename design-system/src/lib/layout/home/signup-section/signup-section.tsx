@@ -37,7 +37,7 @@ export function SignupSection({
 
                     <a
                         href={buttonHref}
-                        className="mt-8 inline-flex min-h-12 items-center justify-center rounded-(--brand-radius-md) bg-white px-8 py-3 font-semibold text-(--brand-primary) transition hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                        className="mt-8 inline-flex min-h-12 items-center justify-center rounded-(--brand-radius) bg-white px-8 py-3 font-semibold text-(--brand-primary) transition hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                     >
                         {buttonLabel}
                     </a>

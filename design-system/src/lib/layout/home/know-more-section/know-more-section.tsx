@@ -53,7 +53,7 @@ export function KnowMoreSection({
 
                     <a
                         href={buttonHref}
-                        className="mt-8 inline-flex min-h-12 items-center justify-center rounded-(--brand-radius-md) bg-(--brand-primary) px-7 py-3 font-semibold text-white transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--brand-primary)"
+                        className="mt-8 inline-flex min-h-12 items-center justify-center rounded-(--brand-radius) bg-(--brand-primary) px-7 py-3 font-semibold text-white transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--brand-primary)"
                     >
                         {buttonLabel}
                     </a>

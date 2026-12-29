@@ -1,19 +1,19 @@
 /* Default theme */
 :root,
 [data-brand="streetlab"] {
-  --brand-primary: #ea580c;
-  --brand-primary-hover: #c2410c;
-  --brand-secondary: #f1f5f9;
+  --brand-primary: #0b5d4b;
+  --brand-primary-hover: #3c965e;
+  --brand-secondary: #dcfce7;
 
   --brand-background: #ffffff;
-  --brand-surface: #f8fafc;
+  --brand-surface: #f0fdf4;
 
-  --brand-text: #0f172a;
+  --brand-text: #14532d;
   --brand-text-muted: #64748b;
 
-  --brand-border: #e2e8f0;
+  --brand-border: #8ecaa3;
 
-  --brand-font-family: Arial, Helvetica, sans-serif;
+  --brand-font-family: "Trebuchet MS", Arial, sans-serif;
 
   --brand-radius: 0.5rem;
   --brand-radius-lg: 0.75rem;
@@ -41,19 +41,19 @@
 
 /* Brand: Healthy food restaurant */
 [data-brand="green-bowl"] {
-  --brand-primary: #15803d;
-  --brand-primary-hover: #166534;
-  --brand-secondary: #dcfce7;
+  --brand-primary: #ea580c;
+  --brand-primary-hover: #c2410c;
+  --brand-secondary: #f1f5f9;
 
   --brand-background: #ffffff;
-  --brand-surface: #f0fdf4;
+  --brand-surface: #f8fafc;
 
-  --brand-text: #14532d;
+  --brand-text: #0f172a;
   --brand-text-muted: #64748b;
 
-  --brand-border: #bbf7d0;
+  --brand-border: #e2e8f0;
 
-  --brand-font-family: "Trebuchet MS", Arial, sans-serif;
+  --brand-font-family: Arial, Helvetica, sans-serif;
 
   --brand-radius: 0.75rem;
   --brand-radius-lg: 1rem;

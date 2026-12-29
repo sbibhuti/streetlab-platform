@@ -87,7 +87,7 @@ export function StorefrontFooter({
 
                         <a
                             href={orderButtonHref}
-                            className="mt-5 inline-flex min-h-11 items-center justify-center rounded-(--brand-radius-md) bg-(--brand-primary) px-6 py-3 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--brand-primary)"
+                            className="mt-5 inline-flex min-h-11 items-center justify-center rounded-(--brand-radius) bg-(--brand-primary) px-6 py-3 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--brand-primary)"
                         >
                             {orderButtonLabel}
                         </a>

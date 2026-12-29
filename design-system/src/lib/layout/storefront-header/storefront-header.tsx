@@ -58,25 +58,23 @@ export function StorefrontHeader({
                             text-(--brand-primary)
                         "
                     >
-                        <LogoName color='#f1f5f9' bgColor='#ea580c' />
+                        <LogoName color='#dcfce7' bgColor='#0b5d4b' />
                     </Link>
 
                     {/* Desktop navigation */}
                     <nav
                         aria-label="Main navigation"
-                        className="
-                            hidden items-center gap-8
-                            lg:flex
-                        "
+                        className="hidden items-center gap-8 lg:flex"
                     >
                         {navigation.map((item) => (
                             <Link
                                 key={item.href}
                                 href={item.href}
                                 className="
-                                    font-semibold
+                                    font-bold
                                     transition-colors
-                                    hover:text-(--brand-primary)
+                                    text-xl
+                                    hover:text-(--brand-primary-hover)
                                 "
                             >
                                 {item.label}

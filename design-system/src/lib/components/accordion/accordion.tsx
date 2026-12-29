@@ -8,6 +8,7 @@ import {
     DisclosurePanel,
     Heading,
 } from 'react-aria-components';
+import { DownArrowIcon } from '../../../icon/down-arrow';
 
 export interface AccordionItem {
     id: string;
@@ -61,14 +62,14 @@ export function Accordion({
 
                             <span
                                 aria-hidden="true"
-                                className="shrink-0 text-lg text-(--brand-text-muted) transition-transform group-data-expanded:rotate-180"
+                                className="shrink-0 self-center text-lg text-(--brand-text-muted) transition-transform group-data-expanded:rotate-180"
                             >
-                                ⌄
+                                <DownArrowIcon height={20} />
                             </span>
                         </Button>
                     </Heading>
 
-                    <DisclosurePanel className="overflow-hidden px-4 pb-4 text-sm text-(--brand-text-muted)">
+                    <DisclosurePanel className="overflow-hidden px-4 text-sm text-(--brand-text-muted)">
                         {item.content}
                     </DisclosurePanel>
                 </Disclosure>

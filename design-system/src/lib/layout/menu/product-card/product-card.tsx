@@ -2,9 +2,8 @@
 
 import Image from 'next/image';
 
-import Button from '../../../components/button/button';
-
 import type { MenuProduct } from '../../../../data/menu-products';
+import Link from 'next/link';
 
 export interface ProductCardProps {
     product: MenuProduct;
@@ -22,7 +21,8 @@ export function ProductCard({
     onDecrement,
 }: ProductCardProps) {
     return (
-        <article
+        <Link
+            href={`/menu/${product.category}/${product.id}`}
             className="
                 overflow-hidden
                 rounded-(--brand-radius-lg)
@@ -56,7 +56,7 @@ export function ProductCard({
                     {product.description}
                 </p>
 
-                <p
+                {/* <p
                     className="
                         text-xl font-bold
                         text-(--brand-primary)
@@ -98,8 +98,8 @@ export function ProductCard({
                             +
                         </Button>
                     </div>
-                )}
+                )} */}
             </div>
-        </article>
+        </Link>
     );
 }

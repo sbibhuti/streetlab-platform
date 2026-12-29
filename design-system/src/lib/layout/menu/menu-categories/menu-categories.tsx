@@ -61,7 +61,7 @@ export function MenuCategories({
                             key={category.id}
                             href={`/menu/${category.slug}`}
                             className="
-                                group overflow-hidden
+                                group flex flex-col overflow-hidden
                                 rounded-(--brand-radius-lg)
                                 border border-(--brand-border)
                                 bg-(--brand-background)
@@ -98,7 +98,7 @@ export function MenuCategories({
                                 />
                             </div>
 
-                            <div className="p-5 md:p-6">
+                            <div className="flex flex-1 flex-col p-5 md:p-6">
                                 <h3
                                     className="
                                         text-xl font-bold
@@ -118,17 +118,25 @@ export function MenuCategories({
                                 >
                                     {category.description}
                                 </p>
-
                                 <span
                                     className="
-                                        mt-4 inline-flex
-                                        items-center gap-2
+                                        mt-auto mr-auto pt-6
+                                        flex items-center justify-start gap-2
                                         font-semibold
                                         text-(--brand-primary)
                                     "
                                 >
                                     View Menu
-                                    <span aria-hidden="true">→</span>
+
+                                    <span
+                                        aria-hidden="true"
+                                        className="
+                                            transition-transform duration-200
+                                            group-hover:translate-x-1
+                                        "
+                                    >
+                                        →
+                                    </span>
                                 </span>
                             </div>
                         </Link>

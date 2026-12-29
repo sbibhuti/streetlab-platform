@@ -21,7 +21,7 @@ export function FeedbackSection({
             className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
         >
             <div className="mx-auto max-w-7xl">
-                <div className="grid overflow-hidden rounded-(--brand-radius-lg) border border-(--brand-primary) bg-(--brand-background) md:grid-cols-2">
+                <div className="grid overflow-hidden rounded-(--brand-radius-lg) border border-(--brand-border) bg-(--brand-background) md:grid-cols-2">
                     <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-16">
                         <p className="mb-3 text-sm font-bold uppercase tracking-widest text-(--brand-primary)">
                             {eyebrow}
@@ -41,14 +41,14 @@ export function FeedbackSection({
                         <div className="mt-8">
                             <a
                                 href={buttonHref}
-                                className="inline-flex min-h-12 items-center justify-center rounded-(--brand-radius-md) bg-(--brand-primary) px-7 py-3 font-semibold text-white transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--brand-primary)"
+                                className="inline-flex min-h-12 items-center justify-center rounded-(--brand-radius) bg-(--brand-primary) px-7 py-3 font-semibold text-white transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--brand-primary)"
                             >
                                 {buttonLabel}
                             </a>
                         </div>
                     </div>
 
-                    <div className="flex min-h-72 items-center justify-center bg-(--brand-surface) p-8 sm:p-12">
+                    <div className="flex min-h-72 items-center justify-center bg-(--brand-secondary) p-8 sm:p-12">
                         <div className="max-w-sm text-center">
                             <div
                                 aria-hidden="true"
