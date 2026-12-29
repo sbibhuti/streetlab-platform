@@ -9,7 +9,7 @@ import Button from '../../components/button/button';
 import { useAppSelector } from '../../../store/hooks';
 import { selectCartCount } from '../../../reducer/cart/cart-selectors';
 import Cart from '../../../icon/cart';
-import LogoName from '../../../icon/logo-name';
+import { LogoName } from '../../../icon/logo-name';
 
 interface StorefrontHeaderProps {
     brand: BrandName;

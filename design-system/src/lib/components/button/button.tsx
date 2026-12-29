@@ -1,7 +1,7 @@
 
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'link';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps
@@ -24,6 +24,9 @@ const variants: Record<ButtonVariant, string> = {
 
     outline:
         'border border-[var(--brand-border)] bg-transparent text-[var(--brand-text)] hover:bg-[var(--brand-surface)] focus-visible:outline-[var(--brand-primary)]',
+
+    link:
+        'border-none text-(--brand-background)'
 };
 
 const sizes: Record<ButtonSize, string> = {

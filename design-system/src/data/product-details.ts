@@ -17,6 +17,7 @@ export const productDetails: ProductDetailsType[] = [
         id: "remove-ingredients",
         title: "Remove Ingredients",
         type: "multiple",
+        selectionType: "checkbox",
         items: [
           {
             id: "no-mozzarella",
@@ -34,6 +35,7 @@ export const productDetails: ProductDetailsType[] = [
         id: "add-ingredients",
         title: "Add Ingredients",
         type: "multiple",
+        selectionType: "checkbox",
         items: [
           {
             id: "pepperoni",
@@ -61,6 +63,7 @@ export const productDetails: ProductDetailsType[] = [
         id: "upgrade",
         title: "Upgrade Your Item",
         type: "single",
+        selectionType: "radio",
         items: [
           {
             id: "regular",
@@ -78,6 +81,7 @@ export const productDetails: ProductDetailsType[] = [
         id: "crust",
         title: "Choose Your Crust",
         type: "single",
+        selectionType: "radio",
         required: true,
         items: [
           {

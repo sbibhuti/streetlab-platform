@@ -29,7 +29,7 @@ const variantStyles: Record<BadgeVariant, string> = {
     danger:
         'bg-red-100 text-red-800 border-red-200',
     info:
-        'bg-blue-100 text-blue-800 border-blue-200',
+        'bg-(--brand-muted) text-(--brand-background) border-(--brand-muted)',
 };
 
 const sizeStyles: Record<BadgeSize, string> = {
@@ -51,7 +51,7 @@ export function Badge({
             {...props}
             className={`
                 inline-flex items-center justify-center
-                border font-medium whitespace-nowrap
+                border font-semibold whitespace-nowrap
                 ${variantStyles[variant]}
                 ${sizeStyles[size]}
                 ${pill ? 'rounded-full' : 'rounded-(--brand-radius)'}

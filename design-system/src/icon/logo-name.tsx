@@ -6,7 +6,7 @@ type Props = {
     className?: string;
 }
 
-const LogoName = ({ color = "#0b5d4b", bgColor = "#dcfce7", width = 140, height = 69, className }: Props) => {
+export const LogoName = ({ color = "#0b5d4b", bgColor = "#dcfce7", width = 140, height = 69, className }: Props) => {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -143,5 +143,3 @@ const LogoName = ({ color = "#0b5d4b", bgColor = "#dcfce7", width = 140, height 
         </svg>
     )
 }
-
-export default LogoName

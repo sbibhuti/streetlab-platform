@@ -7,6 +7,7 @@
 
   --brand-background: #ffffff;
   --brand-surface: #f0fdf4;
+  --brand-muted: #13251ace;
 
   --brand-text: #14532d;
   --brand-text-muted: #64748b;
@@ -27,6 +28,7 @@
 
   --brand-background: #ffffff;
   --brand-surface: #fff7ed;
+  --brand-muted: #13251ace;
 
   --brand-text: #292524;
   --brand-text-muted: #78716c;
@@ -47,6 +49,7 @@
 
   --brand-background: #ffffff;
   --brand-surface: #f8fafc;
+  --brand-muted: #13251ace;
 
   --brand-text: #0f172a;
   --brand-text-muted: #64748b;

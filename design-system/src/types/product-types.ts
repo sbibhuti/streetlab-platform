@@ -8,11 +8,14 @@ export interface CustomizationItem {
 export interface CustomizationGroup {
   id: string;
   title: string;
-  type: "single" | "multiple";
+  layout?: ProductCustomizationLayout;
+  type?: "single" | "multiple";
+  selectionType?: ProductSelectionType;
   required?: boolean;
   minSelections?: number;
   maxSelections?: number;
-  items: CustomizationItem[];
+  items?: CustomizationItem[];
+  children?: CustomizationGroup[];
 }
 
 export interface ProductDetailsType {
@@ -35,14 +38,20 @@ export interface ProductOption {
   image?: string;
 }
 
+export type ProductSelectionType = "checkbox" | "radio" | "switch";
+export type ProductCustomizationLayout = "default" | "accordion";
+
 export interface ProductOptionGroup {
   id: string;
   title: string;
-  type: "single" | "multiple";
+  layout?: ProductCustomizationLayout;
+  type?: "single" | "multiple";
+  selectionType?: ProductSelectionType;
   required?: boolean;
   minSelections?: number;
   maxSelections?: number;
-  items: ProductOption[];
+  items?: ProductOption[];
+  children?: ProductOptionGroup[];
 }
 
 export interface ProductDetailsData {

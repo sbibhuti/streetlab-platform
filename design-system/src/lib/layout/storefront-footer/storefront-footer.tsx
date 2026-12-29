@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import LogoName from "../../../icon/logo-name";
+import { LogoName } from "../../../icon/logo-name";
 
 export interface FooterLink {
     label: string;
