@@ -2,6 +2,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Input from '../../components/input/input';
 import Button from '../../components/button/button';
@@ -14,6 +15,7 @@ interface SignupFormErrors {
 }
 
 export function SignupForm() {
+    const router = useRouter();
     const [fullName, setFullName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -75,6 +77,7 @@ export function SignupForm() {
 
         // TODO: Connect to FastAPI registration endpoint.
         console.log('Signup form is valid.');
+        router.push('/verify-email');
     }
 
     return (
@@ -237,9 +240,9 @@ export function SignupForm() {
 
                 {/* Divider */}
                 <div className="flex items-center gap-3">
-                    <div className="h-px flex-1 bg-gray-200" />
-                    <span className="text-xs text-gray-500">OR</span>
-                    <div className="h-px flex-1 bg-gray-200" />
+                    <div className="h-px flex-1 bg-(--brand-surface)" />
+                    <span className="text-xs text-(--brand-surface)">OR</span>
+                    <div className="h-px flex-1 bg-(--brand-surface)" />
                 </div>
 
                 {/* Google signup */}
@@ -258,8 +261,8 @@ export function SignupForm() {
                 <p className="text-center text-sm text-(--brand-surface)">
                     Already have an account?{' '}
                     <Link
-                        href="/login"
-                        className="font-semibold text-(--brand-background) hover:underline"
+                        href="/signin"
+                        className="font-semibold text-base text-(--brand-background) hover:underline"
                     >
                         Sign in
                     </Link>

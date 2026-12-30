@@ -1,11 +1,13 @@
 import { configureStore } from "@reduxjs/toolkit";
 
 import { cartReducer } from "../reducer/cart/cart-slice";
+import { authReducer } from "../reducer/auth/auth-slice";
 
 export const makeStore = () =>
   configureStore({
     reducer: {
       cart: cartReducer,
+      auth: authReducer,
     },
   });
 

@@ -5,6 +5,9 @@ import type { FormEvent } from 'react';
 import Link from 'next/link';
 import Button from '../../components/button/button';
 import Input from '../../components/input/input';
+import { useRouter } from 'next/navigation';
+import { useAppDispatch } from '../../../store/hooks';
+import { login } from '../../../reducer/auth/auth-slice';
 
 interface LoginFormErrors {
     email?: string;
@@ -12,6 +15,8 @@ interface LoginFormErrors {
 }
 
 export function LoginForm() {
+    const router = useRouter();
+    const dispatch = useAppDispatch();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
@@ -80,6 +85,15 @@ export function LoginForm() {
 
         // TODO: Connect to FastAPI authentication endpoint.
         console.log('Login form is valid.');
+        dispatch(
+            login({
+                id: 'demo-user',
+                fullName: 'StreetLab Guest',
+                email: email.trim(),
+            })
+        );
+
+        router.push('/');
     }
 
     return (
@@ -155,15 +169,17 @@ export function LoginForm() {
                         onBlur={() => handleBlur('password')}
                     />
 
-                    <button
+                    <Button
                         type="button"
+                        variant='link'
+                        size='sm'
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
                         aria-pressed={showPassword}
                         onClick={() => setShowPassword((previous) => !previous)}
-                        className="absolute right-3 top-9 text-sm font-medium text-gray-500 hover:text-gray-900"
+                        className="absolute right-3 top-8 text-sm font-medium text-(--brand-text) hover:text-(--brand-text-muted)"
                     >
                         {showPassword ? 'Hide' : 'Show'}
-                    </button>
+                    </Button>
                 </div>
 
                 {/* Forgot password */}
@@ -179,7 +195,6 @@ export function LoginForm() {
                 {/* Login button */}
                 <Button
                     type='submit'
-                    variant="link"
                     size='lg'
                     className='uppercase w-full'
                 >
@@ -188,9 +203,9 @@ export function LoginForm() {
 
                 {/* Divider */}
                 <div className="flex items-center gap-3">
-                    <div className="h-px flex-1 bg-(--brand-background)" />
-                    <span className="text-sm text-(--brand-text-muted)">OR</span>
-                    <div className="h-px flex-1 bg-(--brand-background)" />
+                    <div className="h-px flex-1 bg-(--brand-surface)" />
+                    <span className="text-xs text-(--brand-surface)">OR</span>
+                    <div className="h-px flex-1 bg-(--brand-surface)" />
                 </div>
 
                 {/* Google login */}
@@ -211,7 +226,7 @@ export function LoginForm() {
                     Don&apos;t have an account?{' '}
                     <Link
                         href="/signup"
-                        className="font-medium text-(--brand-surface) hover:underline"
+                        className="font-medium text-base text-(--brand-surface) hover:underline"
                     >
                         Sign up
                     </Link>

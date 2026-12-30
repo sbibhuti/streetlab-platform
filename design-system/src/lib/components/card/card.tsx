@@ -37,7 +37,6 @@ export function Card({
             className={`
                 overflow-hidden rounded-lg border
                 border-(--brand-border)
-                bg-(--brand-surface)
                 text-(--brand-text)
                 shadow-sm
                 ${className}

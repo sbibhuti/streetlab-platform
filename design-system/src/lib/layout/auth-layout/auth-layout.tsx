@@ -23,7 +23,7 @@ export function AuthLayout({
             <div className="grid w-full max-w-7xl overflow-hidden rounded-3xl shadow-2xl lg:grid-cols-[60%_40%]">
 
                 {/* Brand panel */}
-                <section className="relative hidden min-h-170 flex-col items-center overflow-hidden px-10 pt-12 text-(--brand-text) lg:flex">
+                <section className="relative hidden min-h-170 flex-col items-center overflow-hidden bg-(--brand-background) px-10 pt-8 text-(--brand-text) lg:flex">
 
                     <div className="flex items-center gap-3">
                         {logo ? (
@@ -35,7 +35,7 @@ export function AuthLayout({
                         )}
                     </div>
 
-                    <h2 className="relative z-10 mt-10 max-w-lg text-center text-4xl font-medium leading-tight xl:text-5xl">
+                    <h2 className="relative z-10 mt-10 max-w-xl text-center text-4xl font-semibold leading-tight xl:text-5xl">
                         {headline}
                     </h2>
 
@@ -52,7 +52,7 @@ export function AuthLayout({
                 </section>
 
                 {/* Form panel */}
-                <section className="flex items-center justify-center bg-(--brand-primary) px-6 py-10 sm:px-10 lg:px-10 xl:px-16">
+                <section className="flex items-center justify-center bg-(--brand-primary)/85 px-6 py-10 sm:px-10 lg:px-10 xl:px-16">
                     <div className="w-full max-w-sm">
                         {children}
                     </div>

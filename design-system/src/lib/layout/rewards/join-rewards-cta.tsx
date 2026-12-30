@@ -16,7 +16,7 @@ export function JoinRewardsCTA({
     primaryButtonLabel = 'Create Your Account',
     primaryButtonHref = '/signup',
     secondaryButtonLabel = 'Already a Member? Sign In',
-    secondaryButtonHref = '/login',
+    secondaryButtonHref = '/signin',
 }: JoinRewardsCTAProps) {
     return (
         <section
